@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Hub — All Calculators</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060e;--surface:#0e0e1a;--card:#12121e;--border:#1e1e30;
+  --accent:#00ffb2;--accent2:#ff5f7e;--accent3:#ffc94d;--accent4:#8b8bff;
+  --text:#eaeaf5;--muted:#55556e;--r:12px;
+  --mono:'DM Mono',monospace;--head:'Syne',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 70% 50% at 15% 5%,rgba(0,255,178,.04) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 70% at 85% 95%,rgba(139,139,255,.05) 0%,transparent 60%);
+  pointer-events:none;z-index:0}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(6,6,14,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:62px;gap:1rem}
+.logo{font-family:var(--head);font-weight:800;font-size:1.3rem;letter-spacing:-.04em;color:var(--accent);white-space:nowrap}
+.logo b{color:var(--text)}
+.search-box{position:relative;flex:0 0 310px}
+.search-box input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:.46rem 1rem .46rem 2.3rem;color:var(--text);font-family:var(--mono);font-size:.8rem;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:var(--accent)}
+.search-box input::placeholder{color:var(--muted)}
+.search-ico{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* MAIN */
+main{max-width:1240px;margin:0 auto;padding:2.5rem 2rem 6rem;position:relative;z-index:1}
+
+/* HERO */
+.hero{margin-bottom:2.8rem;animation:fadeUp .5s ease both}
+.hero h1{font-family:var(--head);font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{margin-top:.55rem;color:var(--muted);font-size:.82rem;line-height:1.7;max-width:420px}
+.stats{display:flex;gap:2rem;margin-top:1.2rem}
+.sn{font-family:var(--head);font-size:1.45rem;font-weight:800;color:var(--text)}
+.sl{font-size:.65rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* SECTIONS */
+.section{margin-bottom:2.6rem;animation:fadeUp .6s ease both}
+.section:nth-child(2){animation-delay:.06s}.section:nth-child(3){animation-delay:.12s}
+.section:nth-child(4){animation-delay:.18s}.section:nth-child(5){animation-delay:.24s}
+.sec-hd{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.badge{font-size:.62rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:99px;border:1px solid}
+.bf{color:var(--accent);border-color:var(--accent);background:rgba(0,255,178,.07)}
+.bh{color:var(--accent2);border-color:var(--accent2);background:rgba(255,95,126,.07)}
+.bm{color:var(--accent3);border-color:var(--accent3);background:rgba(255,201,77,.07)}
+.bo{color:var(--accent4);border-color:var(--accent4);background:rgba(139,139,255,.07)}
+.sec-title{font-family:var(--head);font-size:1.05rem;font-weight:700;color:var(--text)}
+.sec-ct{margin-left:auto;font-size:.7rem;color:var(--muted)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.8rem}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.1rem 1rem;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.4rem;user-select:none}
+.card::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none}
+.cf .card::after{background:radial-gradient(ellipse at top left,rgba(0,255,178,.08),transparent 65%)}
+.ch .card::after{background:radial-gradient(ellipse at top left,rgba(255,95,126,.08),transparent 65%)}
+.cm .card::after{background:radial-gradient(ellipse at top left,rgba(255,201,77,.08),transparent 65%)}
+.co .card::after{background:radial-gradient(ellipse at top left,rgba(139,139,255,.08),transparent 65%)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,.45)}
+.card:hover::after{opacity:1}
+.cf .card:hover{border-color:rgba(0,255,178,.38)}.ch .card:hover{border-color:rgba(255,95,126,.38)}
+.cm .card:hover{border-color:rgba(255,201,77,.38)}.co .card:hover{border-color:rgba(139,139,255,.38)}
+.card-icon{font-size:1.4rem;line-height:1}
+.card-name{font-family:var(--head);font-size:.87rem;font-weight:600;color:var(--text);line-height:1.3;z-index:1}
+.card-arrow{margin-top:auto;font-size:.67rem;color:var(--muted);display:flex;align-items:center;gap:.28rem;transition:color .18s,gap .18s;z-index:1}
+.card:hover .card-arrow{gap:.48rem}
+.cf .card:hover .card-arrow{color:var(--accent)}.ch .card:hover .card-arrow{color:var(--accent2)}
+.cm .card:hover .card-arrow{color:var(--accent3)}.co .card:hover .card-arrow{color:var(--accent4)}
+.hidden{display:none!important}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:4rem 2rem;color:var(--muted);font-size:.84rem}
+.no-results div{font-size:2.5rem;margin-bottom:.8rem}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);
+  z-index:999;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  width:100%;max-width:500px;max-height:92vh;overflow-y:auto;padding:1.8rem;
+  position:relative;animation:modalIn .22s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.93) translateY(12px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:.9rem;right:.9rem;background:var(--border);border:none;
+  color:var(--text);cursor:pointer;width:30px;height:30px;border-radius:50%;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:2}
+.modal-close:hover{background:var(--accent2);color:#fff}
+.modal-icon{font-size:2rem;margin-bottom:.35rem}
+.modal-title{font-family:var(--head);font-size:1.3rem;font-weight:700;margin-bottom:1.35rem;line-height:1.2}
+
+/* FORM */
+.field{margin-bottom:.95rem}
+.field label{display:block;font-size:.67rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.36rem}
+.field input,.field select{width:100%;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:.58rem .82rem;color:var(--text);font-family:var(--mono);font-size:.83rem;outline:none;transition:border-color .18s;-webkit-appearance:none}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.field select option{background:var(--card)}
+.field input[type="checkbox"]{width:auto;background:none;border:none;accent-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.calc-btn{width:100%;background:var(--accent);color:#06060e;border:none;border-radius:8px;
+  padding:.7rem;font-family:var(--head);font-weight:700;font-size:.9rem;cursor:pointer;
+  transition:opacity .15s,transform .12s;margin-top:.35rem;letter-spacing:.02em}
+.calc-btn:hover{opacity:.85;transform:translateY(-1px)}
+.calc-btn:active{transform:none}
+
+/* RESULT */
+.result{margin-top:1.15rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.05rem;display:none}
+.result.show{display:block}
+.result-lbl{font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.28rem}
+.result-val{font-family:var(--head);font-size:1.5rem;font-weight:700;color:var(--accent);word-break:break-all}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.7rem}
+.ri{background:var(--surface);border-radius:8px;padding:.55rem .75rem}
+.ri-lbl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.ri-val{font-family:var(--head);font-size:.95rem;font-weight:600;color:var(--text);margin-top:.12rem;word-break:break-all}
+
+/* SCI BUTTONS */
+.sci-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:.8rem}
+.sci-btns button{background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text);
+  padding:.38rem;cursor:pointer;font-family:var(--mono);font-size:.73rem;transition:border-color .15s,color .15s}
+.sci-btns button:hover{border-color:var(--accent3);color:var(--accent3)}
+
+/* CHECKBOX ROW */
+.chk-row{display:flex;align-items:center;gap:.5rem;font-size:.82rem;margin-bottom:.4rem;cursor:pointer}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+  header{padding:0 1rem}.search-box{flex:1}
+  main{padding:1.8rem 1rem 5rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Calculator<b> Hub</b></div>
+  <div class="search-box">
+    <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Search calculators…" oninput="filterCalcs(this.value)">
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Every calculator<br>you'll ever <em>need.</em></h1>
+    <p>40+ free calculators for finance, health, math &amp; more — all in one place, no install required.</p>
+    <div class="stats">
+      <div><div class="sn">40+</div><div class="sl">Calculators</div></div>
+      <div><div class="sn">4</div><div class="sl">Categories</div></div>
+      <div><div class="sn">Free</div><div class="sl">Always</div></div>
+    </div>
+  </div>
+
+  <!-- OTHER -->
+  <div class="section co" id="s-other">
+    <div class="sec-hd"><span class="badge bo">Other</span><span class="sec-title">Other Calculators</span><span class="sec-ct">10 tools</span></div>
+    <div class="grid">
+      <div class="card" onclick="openCalc('age')"><div class="card-icon">🎂</div><div class="card-name">Age Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('date')"><div class="card-icon">🗓️</div><div class="card-name">Date Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('time')"><div class="card-icon">⏱️</div><div class="card-name">Time Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('hours')"><div class="card-icon">🕐</div><div class="card-name">Hours Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('gpa')"><div class="card-icon">🎓</div><div class="card-name">GPA Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('grade')"><div class="card-icon">📝</div><div class="card-name">Grade Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('concrete')"><div class="card-icon">🧱</div><div class="card-name">Concrete Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('subnet')"><div class="card-icon">🌐</div><div class="card-name">Subnet Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('password')"><div class="card-icon">🔐</div><div class="card-name">Password Generator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('conversion')"><div class="card-icon">🔄</div><div class="card-name">Conversion Calculator</div><div class="card-arrow">Open →</div></div>
+    </div>
+  </div>
+
+  <!-- FINANCIAL -->
+  <div class="section cf" id="s-fin">
+    <div class="sec-hd"><span class="badge bf">Finance</span><span class="sec-title">Financial Calculators</span><span class="sec-ct">15 tools</span></div>
+    <div class="grid">
+      <div class="card" onclick="openCalc('mortgage')"><div class="card-icon">🏠</div><div class="card-name">Mortgage Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('loan')"><div class="card-icon">💳</div><div class="card-name">Loan Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('auto')"><div class="card-icon">🚗</div><div class="card-name">Auto Loan Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('interest')"><div class="card-icon">📈</div><div class="card-name">Interest Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('payment')"><div class="card-icon">💰</div><div class="card-name">Payment Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('retirement')"><div class="card-icon">🏖️</div><div class="card-name">Retirement Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('amortize')"><div class="card-icon">📊</div><div class="card-name">Amortization Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('investment')"><div class="card-icon">📉</div><div class="card-name">Investment Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('inflation')"><div class="card-icon">🌡️</div><div class="card-name">Inflation Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('finance')"><div class="card-icon">🧾</div><div class="card-name">Finance Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('incometax')"><div class="card-icon">🏛️</div><div class="card-name">Income Tax Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('compound')"><div class="card-icon">🔁</div><div class="card-name">Compound Interest</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('salary')"><div class="card-icon">💼</div><div class="card-name">Salary Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('intrate')"><div class="card-icon">🔢</div><div class="card-name">Interest Rate Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('salestax')"><div class="card-icon">🧮</div><div class="card-name">Sales Tax Calculator</div><div class="card-arrow">Open →</div></div>
+    </div>
+  </div>
+
+  <!-- HEALTH -->
+  <div class="section ch" id="s-hlth">
+    <div class="sec-hd"><span class="badge bh">Health</span><span class="sec-title">Fitness &amp; Health Calculators</span><span class="sec-ct">9 tools</span></div>
+    <div class="grid">
+      <div class="card" onclick="openCalc('bmi')"><div class="card-icon">⚖️</div><div class="card-name">BMI Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('calorie')"><div class="card-icon">🔥</div><div class="card-name">Calorie Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('bodyfat')"><div class="card-icon">💪</div><div class="card-name">Body Fat Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('bmr')"><div class="card-icon">❤️</div><div class="card-name">BMR Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('idealwt')"><div class="card-icon">🎯</div><div class="card-name">Ideal Weight Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('pace')"><div class="card-icon">🏃</div><div class="card-name">Pace Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('pregnancy')"><div class="card-icon">🤰</div><div class="card-name">Pregnancy Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('conception')"><div class="card-icon">🌸</div><div class="card-name">Pregnancy Conception</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('duedate')"><div class="card-icon">📅</div><div class="card-name">Due Date Calculator</div><div class="card-arrow">Open →</div></div>
+    </div>
+  </div>
+
+  <!-- MATH -->
+  <div class="section cm" id="s-math">
+    <div class="sec-hd"><span class="badge bm">Math</span><span class="sec-title">Math Calculators</span><span class="sec-ct">6 tools</span></div>
+    <div class="grid">
+      <div class="card" onclick="openCalc('scientific')"><div class="card-icon">🔬</div><div class="card-name">Scientific Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('fraction')"><div class="card-icon">➗</div><div class="card-name">Fraction Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('percentage')"><div class="card-icon">%</div><div class="card-name">Percentage Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('random')"><div class="card-icon">🎲</div><div class="card-name">Random Number Generator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('triangle')"><div class="card-icon">📐</div><div class="card-name">Triangle Calculator</div><div class="card-arrow">Open →</div></div>
+      <div class="card" onclick="openCalc('stddev')"><div class="card-icon">📏</div><div class="card-name">Standard Deviation</div><div class="card-arrow">Open →</div></div>
+    </div>
+  </div>
+
+  <div class="no-results hidden" id="noRes"><div>🔍</div>No calculators match your search.</div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeCalc()">✕</button>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<script>
+// ── HELPERS ──
+const $ = id => document.getElementById(id);
+const val = id => ($( id) ? $(id).value : '');
+const fmt = n => '$' + Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const gcd = (a,b) => b ? gcd(b,a%b) : a;
+function cidrMask(c){return [0,1,2,3].map(i=>{let b=Math.min(8,Math.max(0,c-i*8));return 256-(1<<(8-b))}).join('.')}
+function pmt(amt,r,n){return r===0?amt/n:amt*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)}
+
+// ── CALC DEFINITIONS ──
+const CALCS = {
+  mortgage:{icon:'🏠',title:'Mortgage Calculator',
+    html:`<div class="field"><label>Home Price ($)</label><input id="c1" type="number" value="300000"></div>
+          <div class="field"><label>Down Payment ($)</label><input id="c2" type="number" value="60000"></div>
+          <div class="row2"><div class="field"><label>Term (years)</label><input id="c3" type="number" value="30"></div>
+          <div class="field"><label>Rate (%)</label><input id="c4" type="number" value="6.5" step="0.01"></div></div>`,
+    run(){const loan=+val('c1')-+val('c2'),r=+val('c4')/100/12,n=+val('c3')*12,p=pmt(loan,r,n);
+      return res(fmt(p)+'/mo',[['Loan',fmt(loan)],['Total',fmt(p*n)],['Interest',fmt(p*n-loan)],['Down',fmt(+val('c2'))]])}},
+
+  loan:{icon:'💳',title:'Loan Calculator',
+    html:`<div class="field"><label>Loan Amount ($)</label><input id="c1" type="number" value="10000"></div>
+          <div class="row2"><div class="field"><label>Rate (%)</label><input id="c2" type="number" value="7" step="0.01"></div>
+          <div class="field"><label>Term (months)</label><input id="c3" type="number" value="60"></div></div>`,
+    run(){const r=+val('c2')/100/12,n=+val('c3'),a=+val('c1'),p=pmt(a,r,n);
+      return res(fmt(p)+'/mo',[['Principal',fmt(a)],['Total',fmt(p*n)],['Interest',fmt(p*n-a)],['Payments',n]])}},
+
+  auto:{icon:'🚗',title:'Auto Loan Calculator',
+    html:`<div class="field"><label>Vehicle Price ($)</label><input id="c1" type="number" value="25000"></div>
+          <div class="field"><label>Down Payment ($)</label><input id="c2" type="number" value="5000"></div>
+          <div class="row2"><div class="field"><label>Rate (%)</label><input id="c3" type="number" value="5.9" step="0.01"></div>
+          <div class="field"><label>Term (months)</label><input id="c4" type="number" value="60"></div></div>`,
+    run(){const loan=+val('c1')-+val('c2'),r=+val('c3')/100/12,n=+val('c4'),p=pmt(loan,r,n);
+      return res(fmt(p)+'/mo',[['Loan',fmt(loan)],['Total',fmt(p*n)],['Interest',fmt(p*n-loan)],['Term',n+' mo']])}},
+
+  interest:{icon:'📈',title:'Interest Calculator',
+    html:`<div class="field"><label>Principal ($)</label><input id="c1" type="number" value="5000"></div>
+          <div class="row2"><div class="field"><label>Rate (%/yr)</label><input id="c2" type="number" value="5" step="0.01"></div>
+          <div class="field"><label>Time (years)</label><input id="c3" type="number" value="3"></div></div>`,
+    run(){const p=+val('c1'),r=+val('c2')/100,t=+val('c3'),si=p*r*t;
+      return res(fmt(si),[['Principal',fmt(p)],['Interest',fmt(si)],['Total',fmt(p+si)],['Rate',val('c2')+'%/yr']])}},
+
+  payment:{icon:'💰',title:'Payment Calculator',
+    html:`<div class="field"><label>Loan Amount ($)</label><input id="c1" type="number" value="15000"></div>
+          <div class="row2"><div class="field"><label>Rate (%)</label><input id="c2" type="number" value="6" step="0.01"></div>
+          <div class="field"><label>Years</label><input id="c3" type="number" value="5"></div></div>`,
+    run(){const r=+val('c2')/100/12,n=+val('c3')*12,a=+val('c1'),p=pmt(a,r,n);
+      return res(fmt(p)+'/mo',[['Monthly',fmt(p)],['Total',fmt(p*n)],['Interest',fmt(p*n-a)],['Payments',n]])}},
+
+  retirement:{icon:'🏖️',title:'Retirement Calculator',
+    html:`<div class="field"><label>Current Savings ($)</label><input id="c1" type="number" value="10000"></div>
+          <div class="field"><label>Monthly Contribution ($)</label><input id="c2" type="number" value="500"></div>
+          <div class="row2"><div class="field"><label>Return (%/yr)</label><input id="c3" type="number" value="7" step="0.01"></div>
+          <div class="field"><label>Years</label><input id="c4" type="number" value="30"></div></div>`,
+    run(){const cur=+val('c1'),mo=+val('c2'),r=+val('c3')/100/12,n=+val('c4')*12;
+      const fv=cur*Math.pow(1+r,n)+mo*(Math.pow(1+r,n)-1)/r;
+      const contrib=cur+mo*n;
+      return res(fmt(fv),[['Total Saved',fmt(fv)],['Contributions',fmt(contrib)],['Growth',fmt(fv-contrib)],['Years',val('c4')]])}},
+
+  amortize:{icon:'📊',title:'Amortization Calculator',
+    html:`<div class="field"><label>Loan Amount ($)</label><input id="c1" type="number" value="200000"></div>
+          <div class="row2"><div class="field"><label>Rate (%)</label><input id="c2" type="number" value="6" step="0.01"></div>
+          <div class="field"><label>Term (years)</label><input id="c3" type="number" value="30"></div></div>`,
+    run(){const a=+val('c1'),r=+val('c2')/100/12,n=+val('c3')*12,p=pmt(a,r,n);
+      return res(fmt(p)+'/mo',[['Monthly',fmt(p)],['Total Interest',fmt(p*n-a)],['Yr1 Interest',fmt(a*r*12)],['Total Paid',fmt(p*n)]])}},
+
+  investment:{icon:'📉',title:'Investment Calculator',
+    html:`<div class="field"><label>Initial Investment ($)</label><input id="c1" type="number" value="10000"></div>
+          <div class="field"><label>Monthly Addition ($)</label><input id="c2" type="number" value="200"></div>
+          <div class="row2"><div class="field"><label>Return (%/yr)</label><input id="c3" type="number" value="8" step="0.01"></div>
+          <div class="field"><label>Years</label><input id="c4" type="number" value="20"></div></div>`,
+    run(){const p=+val('c1'),mo=+val('c2'),r=+val('c3')/100/12,n=+val('c4')*12;
+      const fv=p*Math.pow(1+r,n)+mo*(Math.pow(1+r,n)-1)/r;
+      return res(fmt(fv),[['Final Value',fmt(fv)],['Invested',fmt(p+mo*n)],['Profit',fmt(fv-(p+mo*n))],['Return',val('c3')+'%/yr']])}},
+
+  inflation:{icon:'🌡️',title:'Inflation Calculator',
+    html:`<div class="field"><label>Amount ($)</label><input id="c1" type="number" value="1000"></div>
+          <div class="row2"><div class="field"><label>Rate (%)</label><input id="c2" type="number" value="3.5" step="0.01"></div>
+          <div class="field"><label>Years</label><input id="c3" type="number" value="10"></div></div>`,
+    run(){const a=+val('c1'),r=+val('c2')/100,yr=+val('c3');
+      const fut=a*Math.pow(1+r,yr),pv=a/Math.pow(1+r,yr);
+      return res(fmt(fut),[['Future Value',fmt(fut)],['Purchasing Power',fmt(pv)],['Value Loss',fmt(fut-a)],['Years',yr]])}},
+
+  finance:{icon:'🧾',title:'Finance Calculator (FV)',
+    html:`<div class="field"><label>Present Value ($)</label><input id="c1" type="number" value="5000"></div>
+          <div class="row2"><div class="field"><label>Rate (%/yr)</label><input id="c2" type="number" value="6" step="0.01"></div>
+          <div class="field"><label>Years</label><input id="c3" type="number" value="10"></div></div>`,
+    run(){const pv=+val('c1'),r=+val('c2')/100,n=+val('c3'),fv=pv*Math.pow(1+r,n);
+      return res(fmt(fv),[['Future Value',fmt(fv)],['Present Value',fmt(pv)],['Growth',fmt(fv-pv)],['Rate',val('c2')+'%/yr']])}},
+
+  incometax:{icon:'🏛️',title:'Income Tax Calculator',
+    html:`<div class="field"><label>Annual Income ($)</label><input id="c1" type="number" value="75000"></div>
+          <div class="field"><label>Filing Status</label><select id="c2"><option>Single</option><option>Married</option><option>Head of Household</option></select></div>
+          <div class="field"><label>Deductions ($)</label><input id="c3" type="number" value="13850"></div>`,
+    run(){const inc=+val('c1'),ded=+val('c3'),taxable=Math.max(0,inc-ded);
+      const b=[[11600,.1],[47150,.12],[100525,.22],[191950,.24],[243725,.32],[609350,.35],[Infinity,.37]];
+      let tax=0,prev=0;
+      for(const [lim,rate] of b){if(taxable<=prev)break;tax+=(Math.min(taxable,lim)-prev)*rate;prev=lim}
+      return res(fmt(tax),[['Tax Owed',fmt(tax)],['Taxable',fmt(taxable)],['Eff. Rate',(tax/inc*100).toFixed(1)+'%'],['After Tax',fmt(inc-tax)]])}},
+
+  compound:{icon:'🔁',title:'Compound Interest Calculator',
+    html:`<div class="field"><label>Principal ($)</label><input id="c1" type="number" value="5000"></div>
+          <div class="row2"><div class="field"><label>Rate (%/yr)</label><input id="c2" type="number" value="7" step="0.01"></div>
+          <div class="field"><label>Years</label><input id="c3" type="number" value="10"></div></div>
+          <div class="field"><label>Compounding</label><select id="c4"><option value="1">Annually</option><option value="2">Semi-annually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>`,
+    run(){const p=+val('c1'),r=+val('c2')/100,yr=+val('c3'),n=+val('c4'),fv=p*Math.pow(1+r/n,n*yr);
+      return res(fmt(fv),[['Final Amount',fmt(fv)],['Principal',fmt(p)],['Interest',fmt(fv-p)],['Return',((fv-p)/p*100).toFixed(1)+'%']])}},
+
+  salary:{icon:'💼',title:'Salary Calculator',
+    html:`<div class="field"><label>Annual Salary ($)</label><input id="c1" type="number" value="60000"></div>
+          <div class="row2"><div class="field"><label>Hours/Week</label><input id="c2" type="number" value="40"></div>
+          <div class="field"><label>Weeks/Year</label><input id="c3" type="number" value="52"></div></div>`,
+    run(){const yr=+val('c1'),hr=+val('c2'),wk=+val('c3'),h=yr/(hr*wk);
+      return res('$'+h.toFixed(2)+'/hr',[['Hourly','$'+h.toFixed(2)],['Monthly',fmt(yr/12)],['Bi-weekly',fmt(yr/26)],['Weekly',fmt(yr/wk)]])}},
+
+  intrate:{icon:'🔢',title:'Interest Rate Calculator',
+    html:`<div class="field"><label>Present Value ($)</label><input id="c1" type="number" value="1000"></div>
+          <div class="field"><label>Future Value ($)</label><input id="c2" type="number" value="1500"></div>
+          <div class="field"><label>Time (years)</label><input id="c3" type="number" value="5"></div>`,
+    run(){const pv=+val('c1'),fv=+val('c2'),t=+val('c3'),rate=(Math.pow(fv/pv,1/t)-1)*100;
+      return res(rate.toFixed(3)+'%/yr',[['Compound Rate',rate.toFixed(3)+'%'],['Simple Rate',((fv-pv)/pv/t*100).toFixed(3)+'%'],['Growth',fmt(fv-pv)],['Years',t]])}},
+
+  salestax:{icon:'🧮',title:'Sales Tax Calculator',
+    html:`<div class="field"><label>Pre-Tax Price ($)</label><input id="c1" type="number" value="99.99" step="0.01"></div>
+          <div class="field"><label>Tax Rate (%)</label><input id="c2" type="number" value="8.5" step="0.01"></div>`,
+    run(){const p=+val('c1'),t=+val('c2')/100;
+      return res(fmt(p+p*t),[['Pre-Tax',fmt(p)],['Tax',fmt(p*t)],['Total',fmt(p+p*t)],['Rate',val('c2')+'%']])}},
+
+  // HEALTH
+  bmi:{icon:'⚖️',title:'BMI Calculator',
+    html:`<div class="row2"><div class="field"><label>Weight (kg)</label><input id="c1" type="number" value="70"></div>
+          <div class="field"><label>Height (cm)</label><input id="c2" type="number" value="175"></div></div>`,
+    run(){const w=+val('c1'),h=+val('c2')/100,b=w/(h*h);
+      const cat=b<18.5?'Underweight':b<25?'Normal':b<30?'Overweight':'Obese';
+      return res(b.toFixed(1)+' BMI',[['BMI',b.toFixed(2)],['Category',cat],['Weight',w+'kg'],['Height',val('c2')+'cm']])}},
+
+  calorie:{icon:'🔥',title:'Calorie Calculator (TDEE)',
+    html:`<div class="row2"><div class="field"><label>Weight (kg)</label><input id="c1" type="number" value="70"></div>
+          <div class="field"><label>Height (cm)</label><input id="c2" type="number" value="175"></div></div>
+          <div class="row2"><div class="field"><label>Age</label><input id="c3" type="number" value="30"></div>
+          <div class="field"><label>Gender</label><select id="c4"><option value="m">Male</option><option value="f">Female</option></select></div></div>
+          <div class="field"><label>Activity</label><select id="c5"><option value="1.2">Sedentary</option><option value="1.375">Light Active</option><option value="1.55" selected>Moderate</option><option value="1.725">Very Active</option><option value="1.9">Extra Active</option></select></div>`,
+    run(){const w=+val('c1'),h=+val('c2'),age=+val('c3'),sex=val('c4'),act=+val('c5');
+      let bmr=sex==='m'?(10*w)+(6.25*h)-(5*age)+5:(10*w)+(6.25*h)-(5*age)-161;
+      const tdee=bmr*act;
+      return res(Math.round(tdee)+' cal/day',[['Maintenance',Math.round(tdee)+' cal'],['BMR',Math.round(bmr)+' cal'],['Cut (-500)',Math.round(tdee-500)+' cal'],['Bulk (+500)',Math.round(tdee+500)+' cal']])}},
+
+  bodyfat:{icon:'💪',title:'Body Fat (Navy Method)',
+    html:`<div class="row2"><div class="field"><label>Height (cm)</label><input id="c1" type="number" value="175"></div>
+          <div class="field"><label>Gender</label><select id="c4" onchange="document.getElementById('hiprow').style.display=this.value==='f'?'block':'none'"><option value="m">Male</option><option value="f">Female</option></select></div></div>
+          <div class="field"><label>Waist (cm)</label><input id="c2" type="number" value="85"></div>
+          <div class="field"><label>Neck (cm)</label><input id="c3" type="number" value="38"></div>
+          <div class="field" id="hiprow" style="display:none"><label>Hip (cm)</label><input id="c5" type="number" value="95"></div>`,
+    run(){const h=+val('c1'),waist=+val('c2'),neck=+val('c3'),sex=val('c4');
+      let bf=sex==='m'?495/(1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h))-450
+        :495/(1.29579-0.35004*Math.log10(waist+(+val('c5'))-neck)+0.22100*Math.log10(h))-450;
+      const cats={m:['Essential','Athletic','Fitness','Average','Obese'],f:['Essential','Athletic','Fitness','Average','Obese']};
+      let cat=sex==='m'?(bf<6?'Essential':bf<14?'Athletic':bf<18?'Fitness':bf<25?'Average':'Obese'):(bf<14?'Essential':bf<21?'Athletic':bf<25?'Fitness':bf<32?'Average':'Obese');
+      return res(bf.toFixed(1)+'%',[['Body Fat',bf.toFixed(2)+'%'],['Category',cat],['Method','US Navy'],['Height',val('c1')+'cm']])}},
+
+  bmr:{icon:'❤️',title:'BMR Calculator',
+    html:`<div class="row2"><div class="field"><label>Weight (kg)</label><input id="c1" type="number" value="70"></div>
+          <div class="field"><label>Height (cm)</label><input id="c2" type="number" value="175"></div></div>
+          <div class="row2"><div class="field"><label>Age</label><input id="c3" type="number" value="30"></div>
+          <div class="field"><label>Gender</label><select id="c4"><option value="m">Male</option><option value="f">Female</option></select></div></div>`,
+    run(){const w=+val('c1'),h=+val('c2'),age=+val('c3'),sex=val('c4');
+      const bmr=sex==='m'?(10*w)+(6.25*h)-(5*age)+5:(10*w)+(6.25*h)-(5*age)-161;
+      return res(Math.round(bmr)+' cal/day',[['BMR',Math.round(bmr)+' cal'],['Sedentary',Math.round(bmr*1.2)+' cal'],['Moderate',Math.round(bmr*1.55)+' cal'],['Very Active',Math.round(bmr*1.725)+' cal']])}},
+
+  idealwt:{icon:'🎯',title:'Ideal Weight Calculator',
+    html:`<div class="row2"><div class="field"><label>Height (cm)</label><input id="c1" type="number" value="175"></div>
+          <div class="field"><label>Gender</label><select id="c2"><option value="m">Male</option><option value="f">Female</option></select></div></div>`,
+    run(){const h=+val('c1'),sex=val('c2'),hinch=h/2.54-60;
+      const dev=sex==='m'?50+2.3*hinch:45.5+2.3*hinch,mil=sex==='m'?56.2+1.41*hinch:53.1+1.36*hinch,ham=sex==='m'?48+2.7*hinch:45.5+2.2*hinch;
+      return res(dev.toFixed(1)+' kg',[['Devine',dev.toFixed(1)+' kg'],['Miller',mil.toFixed(1)+' kg'],['Hamwi',ham.toFixed(1)+' kg'],['Height',h+' cm']])}},
+
+  pace:{icon:'🏃',title:'Pace Calculator',
+    html:`<div class="field"><label>Distance (km)</label><input id="c1" type="number" value="5" step="0.01"></div>
+          <div class="row2"><div class="field"><label>Hours</label><input id="c2" type="number" value="0"></div>
+          <div class="field"><label>Minutes</label><input id="c3" type="number" value="25"></div></div>`,
+    run(){const d=+val('c1'),totalMin=+val('c2')*60+ +val('c3'),pm=totalMin/d;
+      const pMin=Math.floor(pm),pSec=Math.round((pm-pMin)*60);
+      return res(`${pMin}:${String(pSec).padStart(2,'0')} /km`,[['Pace',`${pMin}:${String(pSec).padStart(2,'0')} /km`],['Speed',(d/totalMin*60).toFixed(2)+' km/h'],['Distance',d+' km'],['Time',val('c2')+'h '+val('c3')+'m']])}},
+
+  pregnancy:{icon:'🤰',title:'Pregnancy Calculator',
+    html:`<div class="field"><label>Last Menstrual Period</label><input id="c1" type="date"></div>`,
+    init(){const d=new Date(Date.now()-70*864e5);$('c1').valueAsDate=d},
+    run(){const lmp=new Date(val('c1')),due=new Date(+lmp+280*864e5),today=new Date();
+      const dp=Math.round((today-lmp)/864e5),wk=Math.floor(dp/7),dy=dp%7;
+      return res(`${wk}w ${dy}d`,[['Weeks',`${wk}w ${dy}d`],['Due Date',due.toDateString()],['Trimester',wk<13?'1st':wk<27?'2nd':'3rd'],['Days Left',Math.max(0,Math.round((due-today)/864e5))]])}},
+
+  conception:{icon:'🌸',title:'Conception Calculator',
+    html:`<div class="field"><label>Last Menstrual Period</label><input id="c1" type="date"></div>
+          <div class="field"><label>Cycle Length (days)</label><input id="c2" type="number" value="28"></div>`,
+    init(){$('c1').valueAsDate=new Date(Date.now()-14*864e5)},
+    run(){const lmp=new Date(val('c1')),cycle=+val('c2'),ov=new Date(+lmp+(cycle-14)*864e5);
+      const fs=new Date(+ov-5*864e5),fe=new Date(+ov+864e5);
+      return res(ov.toDateString(),[['Ovulation',ov.toDateString()],['Fertile Start',fs.toDateString()],['Fertile End',fe.toDateString()],['Cycle',cycle+' days']])}},
+
+  duedate:{icon:'📅',title:'Due Date Calculator',
+    html:`<div class="field"><label>Last Menstrual Period</label><input id="c1" type="date"></div>`,
+    init(){$('c1').valueAsDate=new Date(Date.now()-30*864e5)},
+    run(){const lmp=new Date(val('c1')),due=new Date(+lmp+280*864e5),today=new Date();
+      const dp=Math.round((today-lmp)/864e5);
+      return res(due.toDateString(),[['Due Date',due.toDateString()],['Days Left',Math.max(0,Math.round((due-today)/864e5))],['Days Pregnant',dp],['Weeks',Math.floor(dp/7)+'w']])}},
+
+  // MATH
+  scientific:{icon:'🔬',title:'Scientific Calculator',
+    html:`<div class="field"><label>Expression</label><input id="c1" type="text" value="Math.sqrt(144)" placeholder="Math.sqrt(144) + Math.PI"></div>
+          <div class="sci-btns">
+            <button onclick="addExpr('Math.sin(')">sin</button><button onclick="addExpr('Math.cos(')">cos</button>
+            <button onclick="addExpr('Math.tan(')">tan</button><button onclick="addExpr('Math.sqrt(')">√</button>
+            <button onclick="addExpr('Math.log(')">log</button><button onclick="addExpr('Math.abs(')">abs</button>
+            <button onclick="addExpr('Math.PI')">π</button><button onclick="addExpr('Math.E')">e</button>
+          </div>`,
+    run(){try{const r=Function('"use strict";return ('+val('c1')+')')();
+      return res(+r.toFixed(10)+'',[['Result',r],['Expr',val('c1')],['Rounded',Math.round(r)],['Type',typeof r]])}
+      catch(e){return res('Error',[['Error',e.message],['Tip','Use Math.fn()'],['Example','Math.sqrt(16)'],['PI','Math.PI']])}}},
+
+  fraction:{icon:'➗',title:'Fraction Calculator',
+    html:`<div class="row2"><div class="field"><label>Num 1</label><input id="c1" type="number" value="1"></div>
+          <div class="field"><label>Den 1</label><input id="c2" type="number" value="2"></div></div>
+          <div class="field"><label>Operation</label><select id="c5"><option value="+">Add (+)</option><option value="-">Subtract (−)</option><option value="*">Multiply (×)</option><option value="/">Divide (÷)</option></select></div>
+          <div class="row2"><div class="field"><label>Num 2</label><input id="c3" type="number" value="1"></div>
+          <div class="field"><label>Den 2</label><input id="c4" type="number" value="3"></div></div>`,
+    run(){const n1=+val('c1'),d1=+val('c2'),n2=+val('c3'),d2=+val('c4'),op=val('c5');
+      let rn,rd;
+      if(op==='+'){rn=n1*d2+n2*d1;rd=d1*d2}else if(op==='-'){rn=n1*d2-n2*d1;rd=d1*d2}
+      else if(op==='*'){rn=n1*n2;rd=d1*d2}else{rn=n1*d2;rd=d1*n2}
+      const g=gcd(Math.abs(rn),Math.abs(rd));
+      return res(`${rn/g} / ${rd/g}`,[['Result',`${rn/g}/${rd/g}`],['Decimal',(rn/rd).toFixed(6)],['Exact',`${rn}/${rd}`],['Op',`${n1}/${d1} ${op} ${n2}/${d2}`]])}},
+
+  percentage:{icon:'%',title:'Percentage Calculator',
+    html:`<div class="field"><label>X% of Y — X (%)</label><input id="c1" type="number" value="15"></div>
+          <div class="field"><label>Y (value)</label><input id="c2" type="number" value="200"></div>
+          <div class="field"><label>% Change — From</label><input id="c3" type="number" value="80"></div>
+          <div class="field"><label>To</label><input id="c4" type="number" value="100"></div>`,
+    run(){const x=+val('c1'),y=+val('c2'),from=+val('c3'),to=+val('c4');
+      const pctOf=x/100*y,change=((to-from)/from*100).toFixed(2);
+      return res(pctOf.toFixed(2),[['X% of Y',pctOf.toFixed(4)],['% Change',change+'%'],['X is what % of Y',(pctOf/y*100).toFixed(2)+'%'],['From→To',from+'→'+to]])}},
+
+  random:{icon:'🎲',title:'Random Number Generator',
+    html:`<div class="row2"><div class="field"><label>Min</label><input id="c1" type="number" value="1"></div>
+          <div class="field"><label>Max</label><input id="c2" type="number" value="100"></div></div>
+          <div class="field"><label>Count (max 20)</label><input id="c3" type="number" value="5" min="1" max="20"></div>`,
+    run(){const mn=+val('c1'),mx=+val('c2'),cnt=Math.min(20,+val('c3'));
+      const nums=Array.from({length:cnt},()=>Math.floor(Math.random()*(mx-mn+1))+mn);
+      const sum=nums.reduce((a,b)=>a+b,0);
+      return res(nums[0]+'',[['Numbers',nums.join(', ')],['Count',cnt],['Sum',sum],['Average',(sum/cnt).toFixed(2)]])}},
+
+  triangle:{icon:'📐',title:'Triangle Calculator',
+    html:`<div class="field"><label>Side A</label><input id="c1" type="number" value="3"></div>
+          <div class="field"><label>Side B</label><input id="c2" type="number" value="4"></div>
+          <div class="field"><label>Side C (0 = calculate from A²+B²)</label><input id="c3" type="number" value="0"></div>`,
+    run(){const a=+val('c1'),b=+val('c2');let c=+val('c3');if(c===0)c=Math.sqrt(a*a+b*b);
+      const s=(a+b+c)/2,area=Math.sqrt(s*(s-a)*(s-b)*(s-c));
+      return res(area.toFixed(4)+' area',[['Area',area.toFixed(4)],['Perimeter',(a+b+c).toFixed(4)],['Hypotenuse',Math.sqrt(a*a+b*b).toFixed(4)],['Sides',`${a}, ${b}, ${c.toFixed(3)}`]])}},
+
+  stddev:{icon:'📏',title:'Standard Deviation',
+    html:`<div class="field"><label>Numbers (comma separated)</label><input id="c1" type="text" value="2, 4, 4, 4, 5, 5, 7, 9"></div>`,
+    run(){const nums=val('c1').split(',').map(Number).filter(n=>!isNaN(n));
+      const mean=nums.reduce((a,b)=>a+b,0)/nums.length;
+      const variance=nums.reduce((a,b)=>a+Math.pow(b-mean,2),0)/nums.length;
+      return res(Math.sqrt(variance).toFixed(4),[['Std Dev',Math.sqrt(variance).toFixed(6)],['Mean',mean.toFixed(4)],['Variance',variance.toFixed(4)],['Count',nums.length]])}},
+
+  // OTHER
+  age:{icon:'🎂',title:'Age Calculator',
+    html:`<div class="field"><label>Date of Birth</label><input id="c1" type="date"></div>`,
+    init(){const d=new Date();d.setFullYear(d.getFullYear()-25);$('c1').valueAsDate=d},
+    run(){const dob=new Date(val('c1')),today=new Date();
+      let yr=today.getFullYear()-dob.getFullYear(),mo=today.getMonth()-dob.getMonth(),dy=today.getDate()-dob.getDate();
+      if(dy<0){mo--;dy+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}
+      if(mo<0){yr--;mo+=12}
+      const totalDays=Math.round((today-dob)/864e5);
+      return res(yr+' years',[['Age',`${yr}y ${mo}m ${dy}d`],['Total Days',totalDays.toLocaleString()],['Total Weeks',Math.floor(totalDays/7)],['Total Months',yr*12+mo]])}},
+
+  date:{icon:'🗓️',title:'Date Calculator',
+    html:`<div class="field"><label>Start Date</label><input id="c1" type="date"></div>
+          <div class="field"><label>End Date</label><input id="c2" type="date"></div>`,
+    init(){$('c1').valueAsDate=new Date();const d=new Date();d.setMonth(d.getMonth()+3);$('c2').valueAsDate=d},
+    run(){const s=new Date(val('c1')),e=new Date(val('c2')),diff=Math.round((e-s)/864e5);
+      return res(diff+' days',[['Days',diff],['Weeks',Math.floor(diff/7)],['Months (~)',Math.round(diff/30.44)],['Years (~)',(diff/365.25).toFixed(2)]])}},
+
+  time:{icon:'⏱️',title:'Time Calculator',
+    html:`<div class="row2"><div class="field"><label>Hours</label><input id="c1" type="number" value="1"></div>
+          <div class="field"><label>Minutes</label><input id="c2" type="number" value="30"></div></div>
+          <div class="field"><label>Seconds</label><input id="c3" type="number" value="0"></div>`,
+    run(){const total=+val('c1')*3600+ +val('c2')*60+ +val('c3');
+      return res(total+' sec',[['Seconds',total],['Minutes',(total/60).toFixed(2)],['Hours',(total/3600).toFixed(4)],['Formatted',val('c1')+'h '+val('c2')+'m '+val('c3')+'s']])}},
+
+  hours:{icon:'🕐',title:'Hours Calculator',
+    html:`<div class="field"><label>Start Time</label><input id="c1" type="time" value="09:00"></div>
+          <div class="field"><label>End Time</label><input id="c2" type="time" value="17:30"></div>
+          <div class="field"><label>Break (minutes)</label><input id="c3" type="number" value="30"></div>`,
+    run(){const[sh,sm]=val('c1').split(':').map(Number),[eh,em]=val('c2').split(':').map(Number);
+      let total=(eh*60+em)-(sh*60+sm)-(+val('c3'));if(total<0)total+=1440;
+      return res(`${Math.floor(total/60)}h ${total%60}m`,[['Worked',`${Math.floor(total/60)}h ${total%60}m`],['Decimal',(total/60).toFixed(2)+' hrs'],['Minutes',total],['Break',val('c3')+' min']])}},
+
+  gpa:{icon:'🎓',title:'GPA Calculator',
+    html:`<div id="gpa_rows">
+      <div class="row2" style="margin-bottom:.5rem"><div class="field"><label>Grade 1</label><select class="gg"><option value="4">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option><option value="3">B (3.0)</option><option value="2.7">B-</option><option value="2.3">C+</option><option value="2">C</option><option value="1">D</option><option value="0">F</option></select></div><div class="field"><label>Credits</label><input class="gc" type="number" value="3" min="1"></div></div>
+      <div class="row2" style="margin-bottom:.5rem"><div class="field"><label>Grade 2</label><select class="gg"><option value="3.7" selected>A- (3.7)</option><option value="4">A</option><option value="3.3">B+</option><option value="3">B</option><option value="2.7">B-</option><option value="2">C</option><option value="1">D</option><option value="0">F</option></select></div><div class="field"><label>Credits</label><input class="gc" type="number" value="4" min="1"></div></div>
+      <div class="row2"><div class="field"><label>Grade 3</label><select class="gg"><option value="3.3" selected>B+ (3.3)</option><option value="4">A</option><option value="3.7">A-</option><option value="3">B</option><option value="2.7">B-</option><option value="2">C</option><option value="1">D</option><option value="0">F</option></select></div><div class="field"><label>Credits</label><input class="gc" type="number" value="3" min="1"></div></div>
+    </div>`,
+    run(){const gs=[...document.querySelectorAll('.gg')].map(e=>+e.value);
+      const cs=[...document.querySelectorAll('.gc')].map(e=>+e.value);
+      let pts=0,tot=0;gs.forEach((g,i)=>{pts+=g*cs[i];tot+=cs[i]});
+      const gpa=(pts/tot).toFixed(3);
+      return res(gpa+' GPA',[['GPA',gpa],['Credits',tot],['Quality Pts',pts.toFixed(1)],['Courses',gs.length]])}},
+
+  grade:{icon:'📝',title:'Grade Calculator',
+    html:`<div class="field"><label>Points Earned</label><input id="c1" type="number" value="87"></div>
+          <div class="field"><label>Points Possible</label><input id="c2" type="number" value="100"></div>`,
+    run(){const earn=+val('c1'),total=+val('c2'),pct=earn/total*100;
+      const letter=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';
+      const gpa=pct>=93?4:pct>=90?3.7:pct>=87?3.3:pct>=83?3:pct>=80?2.7:pct>=77?2.3:pct>=73?2:pct>=70?1.7:pct>=67?1.3:pct>=63?1:pct>=60?0.7:0;
+      return res(pct.toFixed(1)+'%',[['Percentage',pct.toFixed(2)+'%'],['Letter',letter],['GPA Points',gpa],[earn+'/'+total,'score']])}},
+
+  concrete:{icon:'🧱',title:'Concrete Calculator',
+    html:`<div class="row2"><div class="field"><label>Length (m)</label><input id="c1" type="number" value="5" step="0.01"></div>
+          <div class="field"><label>Width (m)</label><input id="c2" type="number" value="3" step="0.01"></div></div>
+          <div class="field"><label>Depth (cm)</label><input id="c3" type="number" value="10" step="0.1"></div>`,
+    run(){const v=+val('c1')*(+val('c2'))*(+val('c3')/100);
+      return res(v.toFixed(3)+' m³',[['Volume',v.toFixed(4)+' m³'],['Area',(+val('c1')*(+val('c2'))).toFixed(2)+' m²'],['40kg Bags',Math.ceil(v/0.01)],['60kg Bags',Math.ceil(v/0.015)]])}},
+
+  subnet:{icon:'🌐',title:'Subnet Calculator',
+    html:`<div class="field"><label>IP Address</label><input id="c1" type="text" value="192.168.1.0" placeholder="192.168.1.0"></div>
+          <div class="field"><label>CIDR Prefix (/)</label><input id="c2" type="number" value="24" min="1" max="32"></div>`,
+    run(){const cidr=+val('c2'),hosts=Math.pow(2,32-cidr)-2;
+      return res('/'+cidr,[['CIDR','/'+ cidr],['Usable Hosts',hosts.toLocaleString()],['Subnet Mask',cidrMask(cidr)],['Host Bits',32-cidr]])}},
+
+  password:{icon:'🔐',title:'Password Generator',
+    html:`<div class="field"><label>Length</label><input id="c1" type="number" value="16" min="4" max="128"></div>
+          <div style="margin-bottom:.95rem">
+            <div style="font-size:.67rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem">Include</div>
+            <label class="chk-row"><input type="checkbox" id="pw1" checked> Uppercase (A-Z)</label>
+            <label class="chk-row"><input type="checkbox" id="pw2" checked> Lowercase (a-z)</label>
+            <label class="chk-row"><input type="checkbox" id="pw3" checked> Numbers (0-9)</label>
+            <label class="chk-row"><input type="checkbox" id="pw4" checked> Symbols (!@#$)</label>
+          </div>`,
+    run(){const len=+val('c1');let chars='';
+      if($('pw1')&&$('pw1').checked)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if($('pw2')&&$('pw2').checked)chars+='abcdefghijklmnopqrstuvwxyz';
+      if($('pw3')&&$('pw3').checked)chars+='0123456789';
+      if($('pw4')&&$('pw4').checked)chars+='!@#$%^&*()-_=+[]{}|;:,.<>?';
+      if(!chars)chars='abcdefghijklmnopqrstuvwxyz';
+      const pw=Array.from({length:len},()=>chars[Math.floor(Math.random()*chars.length)]).join('');
+      const ent=(Math.log2(chars.length)*len).toFixed(1);
+      const str=ent<40?'Weak':ent<60?'Fair':ent<80?'Strong':'Very Strong';
+      return res(pw,[['Password',pw],['Entropy',ent+' bits'],['Strength',str],['Length',len+' chars']])}},
+
+  conversion:{icon:'🔄',title:'Conversion Calculator',
+    html:`<div class="field"><label>Category</label>
+          <select id="cv_cat" onchange="updateConv()"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="area">Area</option><option value="volume">Volume</option><option value="speed">Speed</option></select></div>
+          <div class="field"><label>Value</label><input id="cv_val" type="number" value="1" step="any"></div>
+          <div class="row2"><div class="field"><label>From</label><select id="cv_from"></select></div>
+          <div class="field"><label>To</label><select id="cv_to"></select></div></div>`,
+    init(){updateConv()},
+    run(){const cat=val('cv_cat'),v=+val('cv_val'),from=val('cv_from'),to=val('cv_to');
+      const r=convCalc(cat,v,from,to);
+      return res(+r.toFixed(8)+' '+to,[['Result',r],['From',`${v} ${from}`],['To',`${+r.toFixed(8)} ${to}`],['Category',cat]])}}
+};
+
+// ── CONVERSION DATA ──
+const CU={
+  length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,ft:.3048,yd:.9144,mile:1609.344},
+  weight:{kg:1,g:.001,lb:.453592,oz:.0283495,tonne:1000},
+  area:{'m²':1,'km²':1e6,'cm²':.0001,'ft²':.092903,acre:4046.86,hectare:1e4},
+  volume:{L:1,mL:.001,'m³':1000,gallon:3.78541,quart:.946353,cup:.236588,tbsp:.0147868,tsp:.00492892},
+  speed:{'km/h':1,'m/s':3.6,mph:1.60934,knot:1.852},
+  temp:{C:null,F:null,K:null}
+};
+function convCalc(cat,val,from,to){
+  if(cat==='temp'){const c=from==='F'?(val-32)*5/9:from==='K'?val-273.15:val;return to==='F'?c*9/5+32:to==='K'?c+273.15:c}
+  return val*CU[cat][from]/CU[cat][to];
+}
+function updateConv(){
+  const cat=val('cv_cat'),units=Object.keys(CU[cat]||{}),f=$('cv_from'),t=$('cv_to');
+  if(!f)return;
+  f.innerHTML=units.map(u=>`<option value="${u}">${u}</option>`).join('');
+  t.innerHTML=units.map((u,i)=>`<option value="${u}" ${i===1?'selected':''}>${u}</option>`).join('');
+}
+function addExpr(s){const el=$('c1');if(el)el.value+=s}
+
+// ── RESULT BUILDER ──
+function res(main,items){return{main,items}}
+
+// ── MODAL ──
+function openCalc(id){
+  const c=CALCS[id];if(!c)return;
+  $('mc').innerHTML=`<div class="modal-icon">${c.icon}</div><div class="modal-title">${c.title}</div>${c.html}<button class="calc-btn" onclick="runCalc('${id}')">Calculate</button><div class="result" id="r"></div>`;
+  $('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(c.init)setTimeout(c.init,0);
+}
+function closeCalc(){$('overlay').classList.remove('open');document.body.style.overflow=''}
+function bgClose(e){if(e.target===$('overlay'))closeCalc()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalc()});
+
+function runCalc(id){
+  const c=CALCS[id];if(!c)return;
+  try{
+    const r=c.run();
+    const el=$('r');el.classList.add('show');
+    el.innerHTML=`<div class="result-lbl">Result</div><div class="result-val">${r.main}</div>${r.items?`<div class="result-grid">${r.items.map(([l,v])=>`<div class="ri"><div class="ri-lbl">${l}</div><div class="ri-val">${v}</div></div>`).join('')}</div>`:''}`;
+  }catch(e){
+    const el=$('r');el.classList.add('show');
+    el.innerHTML=`<div class="result-lbl">Error</div><div class="result-val" style="color:var(--accent2);font-size:1rem">${e.message}</div>`;
+  }
+}
+
+// ── SEARCH ──
+function filterCalcs(q){
+  q=q.toLowerCase().trim();
+  const cards=document.querySelectorAll('.card');
+  let visible=0;
+  cards.forEach(c=>{const show=!q||c.querySelector('.card-name').textContent.toLowerCase().includes(q);c.classList.toggle('hidden',!show);if(show)visible++});
+  document.querySelectorAll('.section').forEach(s=>{
+    s.classList.toggle('hidden',[...s.querySelectorAll('.card')].every(c=>c.classList.contains('hidden')));
+  });
+  $('noRes').classList.toggle('hidden',visible>0);
+}
+</script>
+</body>
+</html>
